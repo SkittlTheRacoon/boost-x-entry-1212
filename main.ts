@@ -34,5 +34,11 @@ function validate(posts: string[]): string {
 
 const posts = readPosts();
 const account = validate(posts);
+const remaining = 4 - posts.length;
 console.log(`boost-x round two: ${posts.length} post(s) by @${account}`);
 for (const post of posts) console.log(`- ${post}`);
+console.log(
+  remaining === 0
+    ? "the list is complete: all four hourly posts are in"
+    : `${remaining} hourly post(s) still to come today`,
+);
